@@ -6,19 +6,19 @@ exports.handler = async (event) => {
 
     // Step 1: DB operation
     const dbSub = segment.addNewSubsegment("DB_CALL");
-
     await fakeDbCall(); // simulate DB
     dbSub.close();
 
     // Step 2: API call
     const apiSub = segment.addNewSubsegment("API_CALL");
     await fakeApiCall();
+    apiSub.close();
 
     // Step 2: API call
-    const apiSub = segment.addNewSubsegment("API_CALL");
+    const apiSub2 = segment.addNewSubsegment("API_CALL");
     await fakeApiCall2();
+    apiSub2.close();
 
-    apiSub.close();
 
     return "done";
 };
