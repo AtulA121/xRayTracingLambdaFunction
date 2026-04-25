@@ -12,8 +12,12 @@ exports.handler = async (event) => {
 
     // Step 2: API call
     const apiSub = segment.addNewSubsegment("API_CALL");
-
     await fakeApiCall();
+
+    // Step 2: API call
+    const apiSub = segment.addNewSubsegment("API_CALL");
+    await fakeApiCall2();
+
     apiSub.close();
 
     return "done";
@@ -25,4 +29,8 @@ async function fakeDbCall() {
 
 async function fakeApiCall() {
     return new Promise(res => setTimeout(res, 500));
+}
+
+async function fakeApiCall2() {
+    return new Promise(res => setTimeout(res, 1000));
 }
